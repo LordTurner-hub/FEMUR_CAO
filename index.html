@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fêmur de Cão - Interativo</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+    <style>
+        body { margin: 0; background-color: #f9f9f9; display: flex; height: 100vh; }
+        model-viewer { width: 100vw; height: 100vh; background-color: #f0f0f0; }
+
+        /* Torna os botões pequenos (pins discretos) */
+        .Hotspot {
+            background: rgba(255, 255, 255, 0.85) !important;
+            border-radius: 50% !important;
+            border: 1.5px solid #333 !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+            width: 14px !important;  
+            height: 14px !important; 
+            padding: 0 !important;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .Hotspot:hover { transform: scale(1.4); background: #fff !important; }
+        .Hotspot:not([data-visible]) { background: transparent !important; border: none !important; box-shadow: none !important; opacity: 0; }
+
+        /* Formata as caixas de texto com os nomes anatómicos */
+        .HotspotAnnotation {
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            color: #111111;
+            display: block;
+            font-family: sans-serif;
+            font-size: 11px; 
+            font-weight: 600;
+            padding: 4px 10px;
+            position: absolute;
+            left: calc(100% + 8px); 
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            opacity: 0; /* Fica escondido por padrão */
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        /* Só mostra o nome do osso quando passa o rato por cima do pontinho */
+        .Hotspot:hover .HotspotAnnotation, .Hotspot:focus .HotspotAnnotation { opacity: 1; }
+    </style>
+</head>
+<body>
+<model-viewer src="FEMUR_CAO.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls tone-mapping="neutral" poster="poster.webp" shadow-intensity="1">
+    <button class="Hotspot" slot="hotspot-1" data-position="1.4808375215577065m 19.53841068897609m -1.097691857169935m" data-normal="0.7749312377118754m 0.6017726312557319m -0.19326478491927604m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Cabeça do Fêmur - Caput ossis femoris</div>
+    </button><button class="Hotspot" slot="hotspot-2" data-position="1.021416972591454m 19.50772705550561m -1.634202637305231m" data-normal="0.0646911648469393m 0.8959050581296907m -0.4395101591640194m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Fóvea da cabeça do fêmur - Fovea capitis</div>
+    </button><button class="Hotspot" slot="hotspot-3" data-position="0.8326777285520688m 18.153647372908733m -1.1648932357259951m" data-normal="0.6734504966082744m -0.6397891899021283m -0.37031637973825443m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Colo do Fêmur - Collum ossis femoris</div>
+    </button><button class="Hotspot" slot="hotspot-4" data-position="-1.6870740179349788m 19.415604185656356m 0.05806991016930696m" data-normal="-0.7053014381191764m 0.5973846682369902m 0.3816823804453158m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Trocânter maior - Trochanter major</div>
+    </button><button class="Hotspot" slot="hotspot-5" data-position="-0.7094669365643016m 17.96853648096086m -0.2233742733858615m" data-normal="0.06829111847833316m 0.9091864044452056m -0.41075102569437055m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Fossa trocantérica - Fossa trochanterica</div>
+    </button><button class="Hotspot" slot="hotspot-6" data-position="-0.0461969788988803m 16.95249496093139m -1.8478678321741482m" data-normal="-0.32389773410296774m -0.1501182985579466m -0.9341063934483215m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Trocânter menor - Trochanter minor</div>
+    </button><button class="Hotspot" slot="hotspot-7" data-position="-1.3800474617371066m 18.403545169479024m -0.8625161111021487m" data-normal="0.036564102093420994m 0.22279900808609385m -0.9741784582066854m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Crista intertrocantérica - Crista intertrochanterica</div>
+    </button><button class="Hotspot" slot="hotspot-8" data-position="0.7713844758883894m 11.540175184031243m 0.8346046306859317m" data-normal="0.48315671460594983m 0.03523209106867704m 0.8748247189523815m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Corpo do fêmur - Corpus ossis femoris</div>
+    </button><button class="Hotspot" slot="hotspot-10" data-position="-0.8338585799770364m 3.663956484324518m 0.2895770535556733m" data-normal="-0.6849431270180667m 0.1436368147180031m -0.714297821786108m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Tuberosidade supracondilar lateral - Tuberositas supracondylaris lateralis</div>
+    </button><button class="Hotspot" slot="hotspot-11" data-position="0.25310683390721245m 3.1747476456210375m -0.7020353230354607m" data-normal="-0.4407302088145725m 0.29492255883806684m -0.8478075060570474m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Tuberosidade supracondilar medial - Tuberositas supracondylaris medialis</div>
+    </button><button class="Hotspot" slot="hotspot-12" data-position="-0.7586359398127236m 0.7938714148078962m -2.219349889088981m" data-normal="-0.6715444309976245m -0.25794374122516545m -0.6946172352877817m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Côndilo medial - Condylus medialis</div>
+    </button><button class="Hotspot" slot="hotspot-13" data-position="-0.08366140178335257m 1.832097216190737m -1.7961450365130534m" data-normal="-0.13113714097489723m 0.9043182033263788m -0.4062162446154516m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Face articular do sesamóide medial - Facies articularis sesamoidea medialis</div>
+    </button><button class="Hotspot" slot="hotspot-14" data-position="0.6260429368335068m 1.4687788932432682m -1.5943533114957043m" data-normal="-0.1718786455053293m 0.5849312022312319m -0.7926621095243415m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Epicôndilo medial - Epicondylus medialis</div>
+    </button><button class="Hotspot" slot="hotspot-15" data-position="-2.2291034530264824m 0.7130542302724394m -0.5097478262097064m" data-normal="-0.8169455693834183m -0.16957875143748843m -0.5512195422204342m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Côndilo lateral - Condylus lateralis</div>
+    </button><button class="Hotspot" slot="hotspot-16" data-position="-1.9925786817723719m 2.109750589012777m 0.1331941642455733m" data-normal="-0.05415462991977744m 0.9978512537159713m 0.036880232045316964m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Face articular do sesamóide lateral - Facies articularis sesamoidea lateralis</div>
+    </button><button class="Hotspot" slot="hotspot-17" data-position="-2.3333300845259437m 1.5290027243952165m 0.34546884346682427m" data-normal="-0.9048877140748086m -0.023722482767231264m 0.4249887865906887m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Epicôndilo lateral - Epicondylus lateralis</div>
+    </button><button class="Hotspot" slot="hotspot-19" data-position="-0.9759015749347243m 0.41623017045368094m 0.6881910943943901m" data-normal="-0.2893314679245599m -0.7794089895529294m 0.5557057932689753m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Fossa extensora - Fossa extensoria</div>
+    </button><button class="Hotspot" slot="hotspot-20" data-position="-2.092098307875343m 0.7093796642359429m 0.24721489038124383m" data-normal="-0.47268482801065664m -0.3717326779292746m 0.7989892799831962m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Fossa poplítea - Fossa m. poplitei</div>
+    </button><button class="Hotspot" slot="hotspot-21" data-position="-0.826431896517537m 0.9631153413313138m -0.7273125439867267m" data-normal="-0.6648460584006166m -0.4008414617820301m -0.6303220138513405m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Fossa intercondilar - Fossa intercondylaris</div>
+    </button><button class="Hotspot" slot="hotspot-22" data-position="-0.9010868781149561m 1.7192167670662641m -0.7208694176897726m" data-normal="-0.36482728038094336m -0.09554905488587868m -0.9261595076444771m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Linha intercondilar - Linea intercondylaris</div>
+    </button><button class="Hotspot" slot="hotspot-23" data-position="0.7532152130596987m 0.867634664612868m 0.906613217139437m" data-normal="0.5843629653051088m -0.5354431562702326m 0.6097709005710189m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation">Tróclea do fêmur - Trochlea ossis femoris</div>
+    </button>
+    <div class="progress-bar hide" slot="progress-bar">
+        <div class="update-bar"></div>
+    </div>
+    <button slot="ar-button" id="ar-button">
+        View in your space
+    </button>
+    <div id="ar-prompt">
+        <img src="https://modelviewer.dev/shared-assets/icons/hand.png">
+    </div>
+</model-viewer>
+    </body>
+</html>
